@@ -99,7 +99,16 @@ export default function App() {
   }, [skills]);
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 p-4 sm:p-6 transition-colors duration-300">
+    <div className="relative isolate min-h-screen p-4 sm:p-6">
+      {/* Discs stay fixed to the screen while the glass cards scroll over them */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="relative mx-auto h-full max-w-7xl">
+          <div className="neu-disc absolute -left-6 top-[20%] size-48 rounded-full sm:size-64" />
+          <div className="neu-disc absolute left-[54%] top-[42%] hidden size-56 rounded-full sm:block" />
+          <div className="neu-disc absolute -right-6 top-[64%] size-48 rounded-full sm:size-64" />
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto">
         <Navbar darkMode={darkMode} setDarkMode={setDarkMode} streak={streak} />
 
@@ -111,7 +120,6 @@ export default function App() {
           />
           <WeeklyAnalytics
             weeklyData={weeklyData}
-            darkMode={darkMode}
           />
           <TaskPlanner
             tasks={tasks}
@@ -121,7 +129,6 @@ export default function App() {
           {/* Row 2: Task Doughnut Chart, GitHub Integration, Skill Tracker */}
           <TaskDoughnutChart
             tasks={tasks}
-            darkMode={darkMode}
           />
           <GithubIntegration />
           <SkillTracker
@@ -130,7 +137,7 @@ export default function App() {
           />
 
           {/* Row 3: Smart Insights (Span full width on lg) */}
-          <div className="lg:col-span-3">
+          <div className="md:col-span-2 lg:col-span-3">
             <SmartInsights
               totalSeconds={totalSeconds}
               tasks={tasks}
@@ -139,7 +146,7 @@ export default function App() {
           </div>
         </main>
 
-        <footer className="mt-12 text-center text-xs text-slate-500 dark:text-slate-400 py-4 border-t border-slate-200 dark:border-slate-800">
+        <footer className="mt-12 text-center text-xs text-ink-soft py-4">
           Tracker — Developer Productivity & Growth Dashboard &bull; Built with React, Vite & Tailwind CSS
         </footer>
       </div>

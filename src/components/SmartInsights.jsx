@@ -11,59 +11,57 @@ export default function SmartInsights({ totalSeconds, tasks, skills }) {
     type: 'warning',
     title: 'Low Coding Time Today',
     desc: 'You have logged less than 2 hours of coding today. Try squeezing in a focused 30-minute sprint!',
-    icon: <AlertCircle className="w-5 h-5 text-amber-500" />,
-    bg: 'bg-amber-500/10 border-amber-500/20 text-amber-700 dark:text-amber-300'
+    icon: <AlertCircle className="w-5 h-5" />,
+    done: false
   } : {
     type: 'success',
     title: 'Great Momentum!',
     desc: `You've logged ${hours.toFixed(1)} hours of active coding today. Keep up the phenomenal consistency!`,
-    icon: <CheckCircle className="w-5 h-5 text-emerald-500" />,
-    bg: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+    icon: <CheckCircle className="w-5 h-5" />,
+    done: true
   };
 
   const taskInsight = tasks.length > 0 && taskProgress === 100 ? {
     title: 'All Tasks Completed!',
     desc: 'Fantastic job completing your entire task list for the day. Time to relax or level up a skill.',
-    icon: <Sparkles className="w-5 h-5 text-indigo-500" />,
-    bg: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-700 dark:text-indigo-300'
+    icon: <Sparkles className="w-5 h-5" />,
+    done: true
   } : {
     title: 'Task Execution',
     desc: `You have completed ${completedTasks} out of ${tasks.length} tasks. Focus on knocking out the remaining items.`,
-    icon: <TrendingUp className="w-5 h-5 text-purple-500" />,
-    bg: 'bg-purple-500/10 border-purple-500/20 text-purple-700 dark:text-purple-300'
+    icon: <TrendingUp className="w-5 h-5" />,
+    done: false
   };
 
   const skillInsight = avgSkill >= 75 ? {
     title: 'High Skill Proficiency',
     desc: `Your average skill level is ${Math.round(avgSkill)}%. You are approaching expert proficiency across your tech stack!`,
-    icon: <Sparkles className="w-5 h-5 text-teal-500" />,
-    bg: 'bg-teal-500/10 border-teal-500/20 text-teal-700 dark:text-teal-300'
+    icon: <Sparkles className="w-5 h-5" />,
+    done: true
   } : {
     title: 'Skill Growth Opportunity',
     desc: `Average skill level is ${Math.round(avgSkill)}%. Consider dedicating 15 minutes today to practicing a lagging skill.`,
-    icon: <Lightbulb className="w-5 h-5 text-amber-500" />,
-    bg: 'bg-amber-500/10 border-amber-500/20 text-amber-700 dark:text-amber-300'
+    icon: <Lightbulb className="w-5 h-5" />,
+    done: false
   };
 
   const list = [timeInsight, taskInsight, skillInsight];
 
   return (
-    <div className="glass-card rounded-2xl p-6 shadow-md flex flex-col justify-between">
+    <div className="glass-card p-6 flex flex-col justify-between">
       <div>
         <div className="flex items-center space-x-2 mb-4">
-          <div className="p-2 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg">
-            <Sparkles className="w-5 h-5" />
-          </div>
-          <h3 className="font-semibold text-slate-800 dark:text-slate-100">Smart Insights &amp; Tips</h3>
+          <Sparkles className="w-5 h-5 text-ink" aria-hidden="true" />
+          <h3 className="font-semibold text-ink">Smart Insights &amp; Tips</h3>
         </div>
 
         <div className="space-y-3">
           {list.map((item, idx) => (
-            <div key={idx} className={`p-4 rounded-xl border flex items-start space-x-3 ${item.bg}`}>
+            <div key={idx} className={`p-4 rounded-xl flex items-start space-x-3 text-ink ${item.done ? 'neu-inset' : 'neu-raised'}`}>
               <div className="shrink-0 mt-0.5">{item.icon}</div>
               <div>
                 <h4 className="font-semibold text-sm mb-1">{item.title}</h4>
-                <p className="text-xs opacity-90 leading-relaxed">{item.desc}</p>
+                <p className="text-xs text-ink-soft leading-relaxed">{item.desc}</p>
               </div>
             </div>
           ))}

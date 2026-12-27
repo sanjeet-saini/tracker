@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Play, Pause, RotateCcw, Timer, Award } from 'lucide-react';
+import { Play, Pause, RotateCcw, Timer } from 'lucide-react';
+import Dial from './Dial';
+
+const DAILY_TARGET_SECONDS = 2 * 3600;
 
 export default function CodingTimer({ totalSeconds, setTotalSeconds }) {
   const [isActive, setIsActive] = useState(false);
@@ -28,26 +31,28 @@ export default function CodingTimer({ totalSeconds, setTotalSeconds }) {
   const hoursLogged = (totalSeconds / 3600).toFixed(1);
 
   return (
-    <div className="glass-card rounded-2xl p-6 shadow-md flex flex-col justify-between relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none"></div>
+    <div className="glass-card p-6 flex flex-col justify-between">
 
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-2">
-          <div className="p-2 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg">
-            <Timer className="w-5 h-5" />
-          </div>
-          <h3 className="font-semibold text-slate-800 dark:text-slate-100">Coding Time Tracker</h3>
+          <Timer className="w-5 h-5 text-ink" aria-hidden="true" />
+          <h3 className="font-semibold text-ink">Coding Time Tracker</h3>
         </div>
-        <span className="text-xs font-medium px-2.5 py-1 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-full">
+        <span className="neu-inset rounded-lg px-2.5 py-1 text-xs font-semibold tabular-nums text-ink">
           Today: {hoursLogged} hrs
         </span>
       </div>
 
-      <div className="my-6 text-center">
-        <div className="text-4xl sm:text-5xl font-mono font-bold tracking-wider text-slate-800 dark:text-white drop-shadow-sm">
-          {formatTime(totalSeconds)}
-        </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
+      <div className="my-4 flex flex-col items-center text-center">
+        <Dial
+          value={(totalSeconds / DAILY_TARGET_SECONDS) * 100}
+          label={`${formatTime(totalSeconds)} of the 2 hour daily target`}
+        >
+          <span className="font-mono text-xl font-bold tabular-nums text-ink">
+            {formatTime(totalSeconds)}
+          </span>
+        </Dial>
+        <p className="text-xs text-ink-soft mt-4">
           {isActive ? '🟢 Active coding session in progress...' : '⏸️ Timer paused'}
         </p>
       </div>
@@ -55,11 +60,7 @@ export default function CodingTimer({ totalSeconds, setTotalSeconds }) {
       <div className="flex items-center justify-center space-x-3">
         <button
           onClick={() => setIsActive(!isActive)}
-          className={`flex items-center space-x-2 px-5 py-2.5 rounded-xl font-medium text-white shadow-lg transition-all ${
-            isActive
-              ? 'bg-amber-600 hover:bg-amber-700 shadow-amber-600/20'
-              : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-600/20'
-          }`}
+          className="neu-cyan neu-button flex h-11 items-center space-x-2 rounded-xl px-5 font-semibold"
         >
           {isActive ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
           <span>{isActive ? 'Pause' : 'Start Coding'}</span>
@@ -67,8 +68,9 @@ export default function CodingTimer({ totalSeconds, setTotalSeconds }) {
 
         <button
           onClick={handleReset}
-          className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all"
+          className="neu-raised neu-button grid size-11 place-items-center rounded-xl text-ink"
           title="Reset Timer"
+          aria-label="Reset timer"
         >
           <RotateCcw className="w-5 h-5" />
         </button>

@@ -8,10 +8,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        darkBg: '#0f172a',
-        darkCard: '#1e293b',
-        lightBg: '#f8fafc',
-        lightCard: '#ffffff',
+        ink: 'var(--ink)',
+        'ink-soft': 'var(--ink-soft)',
+        danger: 'var(--danger)',
       },
     },
   },

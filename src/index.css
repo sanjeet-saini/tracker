@@ -2,21 +2,198 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .glass-card {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+/*
+  Three colors: mist #E8EAF0, navy #0B1026, cyan #00E5FF.
+  Cards are glass. Controls are neumorphic: raised when you can press them,
+  pressed in when they hold a value. Data always sits on a navy "screen",
+  because cyan is only readable on navy.
+*/
+:root {
+  color-scheme: light;
+  --base: #e8eaf0;
+  --ink: #0b1026;
+  --ink-soft: rgb(11 16 38 / 0.72);
+  --danger: #b4232c;
+  --screen: #0b1026;
+  --glass: rgb(232 234 240 / 0.55);
+  --glass-edge: rgb(255 255 255 / 0.75);
+  --shade: rgb(11 16 38 / 0.18);
+  --light: rgb(255 255 255 / 0.95);
+  --face: linear-gradient(145deg, #f3f5fa, #dcdfe8);
+  --disc: linear-gradient(145deg, #5cefff, #00cfe6);
+}
+
+.dark {
+  color-scheme: dark;
+  --base: #0b1026;
+  --ink: #e8eaf0;
+  --ink-soft: rgb(232 234 240 / 0.72);
+  --danger: #ff8f96;
+  --screen: #060a1a;
+  --glass: rgb(26 35 72 / 0.45);
+  --glass-edge: rgb(232 234 240 / 0.14);
+  --shade: rgb(2 4 12 / 0.75);
+  --light: rgb(74 92 160 / 0.22);
+  --face: linear-gradient(145deg, #1c264f, #0c122b);
+  --disc: linear-gradient(145deg, #00a9c2, #035a78);
+}
+
+@layer base {
+  body {
+    background-color: var(--base);
+    color: var(--ink);
   }
-  .dark .glass-card {
-    background: rgba(30, 41, 59, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
   }
 }
 
-body {
-  @apply bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans;
+@layer components {
+  /* Glass */
+  .glass-card,
+  .glass-bar {
+    background-color: var(--glass);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  }
+
+  .glass-card {
+    border: 1px solid var(--glass-edge);
+    border-radius: 24px;
+    box-shadow:
+      12px 12px 28px var(--shade),
+      -10px -10px 24px var(--light),
+      inset 1px 1px 0 var(--glass-edge);
+  }
+
+  .glass-bar {
+    border-bottom: 1px solid var(--glass-edge);
+    box-shadow: 0 8px 24px var(--shade);
+  }
+
+  /* Neumorphism */
+  .neu-raised {
+    background: var(--face);
+    box-shadow:
+      6px 6px 14px var(--shade),
+      -5px -5px 12px var(--light),
+      inset 1px 1px 1px var(--glass-edge);
+  }
+
+  .neu-inset {
+    background-color: var(--base);
+    box-shadow:
+      inset 4px 4px 9px var(--shade),
+      inset -4px -4px 9px var(--light);
+  }
+
+  .neu-screen {
+    background-color: var(--screen);
+    box-shadow:
+      inset 5px 5px 12px rgb(0 0 0 / 0.6),
+      inset -3px -3px 8px rgb(90 110 190 / 0.22),
+      1px 1px 0 var(--glass-edge);
+  }
+
+  .neu-button {
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+  }
+
+  .neu-button:active {
+    transform: translateY(1px);
+    box-shadow:
+      inset 4px 4px 9px var(--shade),
+      inset -3px -3px 8px var(--light);
+  }
+
+  .neu-cyan {
+    background: linear-gradient(145deg, #5cefff, #00cfe6);
+    color: #0b1026;
+    box-shadow:
+      6px 6px 14px var(--shade),
+      -5px -5px 12px var(--light),
+      inset 1px 1px 1px rgb(255 255 255 / 0.7),
+      inset -2px -2px 4px rgb(0 120 140 / 0.35);
+  }
+
+  .neu-cyan:active {
+    box-shadow:
+      inset 4px 4px 9px rgb(0 96 112 / 0.55),
+      inset -3px -3px 8px rgb(255 255 255 / 0.4);
+  }
+
+  .neu-disc {
+    background: var(--disc);
+    box-shadow:
+      10px 10px 24px var(--shade),
+      -8px -8px 20px var(--light),
+      inset 2px 2px 3px rgb(255 255 255 / 0.45),
+      inset -8px -8px 20px rgb(0 70 90 / 0.3);
+  }
+
+  .thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-soft) transparent;
+  }
+
+  /* Skill slider: navy groove, cyan fill, raised knob */
+  .neu-range {
+    display: block;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    --track: linear-gradient(90deg, #00e5ff var(--value), transparent var(--value)), var(--screen);
+    --track-shadow: inset 2px 2px 5px rgb(0 0 0 / 0.45), 1px 1px 0 var(--glass-edge);
+  }
+
+  .neu-range::-webkit-slider-runnable-track {
+    height: 12px;
+    border-radius: 6px;
+    background: var(--track);
+    box-shadow: var(--track-shadow);
+  }
+
+  .neu-range::-moz-range-track {
+    height: 12px;
+    border-radius: 6px;
+    background: var(--track);
+    box-shadow: var(--track-shadow);
+  }
+
+  .neu-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffffff, #cfd4e0);
+    box-shadow: 3px 3px 8px rgb(2 4 12 / 0.4), inset 1px 1px 1px var(--glass-edge), inset 0 0 0 1px rgb(120 130 160 / 0.3);
+  }
+
+  .neu-range::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffffff, #cfd4e0);
+    box-shadow: 3px 3px 8px rgb(2 4 12 / 0.4), inset 1px 1px 1px var(--glass-edge), inset 0 0 0 1px rgb(120 130 160 / 0.3);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-card,
+  .glass-bar {
+    background-color: var(--base);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }

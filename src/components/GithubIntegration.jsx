@@ -47,54 +47,54 @@ export default function GithubIntegration() {
   };
 
   return (
-    <div className="glass-card rounded-2xl p-6 shadow-md flex flex-col justify-between">
+    <div className="glass-card p-6 flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
-            <div className="p-2 bg-slate-800/10 dark:bg-slate-700/50 text-slate-900 dark:text-white rounded-lg">
-              <Github className="w-5 h-5" />
-            </div>
-            <h3 className="font-semibold text-slate-800 dark:text-slate-100">GitHub Activity</h3>
+            <Github className="w-5 h-5 text-ink" aria-hidden="true" />
+            <h3 className="font-semibold text-ink">GitHub Activity</h3>
           </div>
           <button
             onClick={() => fetchGithubData(username)}
-            className="p-1.5 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+            className="p-1.5 text-ink-soft hover:text-ink transition-colors"
             title="Refresh GitHub Data"
+            aria-label="Refresh GitHub data"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
         </div>
 
         <form onSubmit={handleSearch} className="flex space-x-2 mb-4">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+          <div className="relative min-w-0 flex-1">
+            <Search className="absolute left-3.5 top-3.5 w-4 h-4 text-ink-soft" />
             <input
               type="text"
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
+              aria-label="GitHub username"
               placeholder="GitHub username..."
-              className="w-full pl-9 pr-4 py-2 text-sm bg-white/50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 dark:text-slate-100 placeholder-slate-400"
+              className="h-11 w-full pl-10 pr-4 neu-inset min-w-0 rounded-xl text-sm text-ink placeholder:text-ink-soft"
             />
           </div>
           <button
             type="submit"
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium shadow-md transition-all"
+            className="neu-raised neu-button h-11 rounded-xl px-5 text-sm font-semibold text-ink"
           >
             Load
           </button>
         </form>
 
         {error && (
-          <p className="text-xs text-amber-600 dark:text-amber-400 mb-3 bg-amber-500/10 p-2 rounded-lg">
+          <p className="neu-inset text-xs text-danger mb-3 p-3 rounded-xl">
             ⚠️ {error}
           </p>
         )}
 
-        <div className="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+        <div className="space-y-3 thin-scroll -mx-5 -mb-2 max-h-64 overflow-y-auto px-5 pt-2 pb-4">
           {loading && repos.length === 0 ? (
-            <div className="text-center py-8 text-slate-400 text-sm">Loading repositories...</div>
+            <div className="text-center py-8 text-ink-soft text-sm">Loading repositories...</div>
           ) : error ? null : repos.length === 0 ? (
-            <div className="text-center py-8 text-slate-400 text-sm">No repositories found for @{username}</div>
+            <div className="text-center py-8 text-ink-soft text-sm">No repositories found for @{username}</div>
           ) : (
             repos.map(repo => (
               <a
@@ -102,20 +102,20 @@ export default function GithubIntegration() {
                 href={repo.html_url}
                 target="_blank"
                 rel="noreferrer"
-                className="block p-3 rounded-xl bg-white/40 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-indigo-500/50 transition-all group"
+                className="neu-raised block p-3 rounded-xl group"
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-medium text-sm text-indigo-600 dark:text-indigo-400 group-hover:underline flex items-center space-x-1">
+                  <span className="font-medium text-sm text-ink group-hover:underline flex items-center space-x-1">
                     <span>{repo.name}</span>
                     <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </span>
                   {repo.language && (
-                    <span className="text-[10px] px-2 py-0.5 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-full font-medium">
+                    <span className="neu-inset rounded-md px-2 py-0.5 text-[11px] font-medium text-ink">
                       {repo.language}
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                <p className="text-xs text-ink-soft line-clamp-1">
                   {repo.description || 'No description provided.'}
                 </p>
               </a>

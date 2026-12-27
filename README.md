@@ -10,11 +10,11 @@ A responsive productivity dashboard for developers. Track today's coding time, p
 2. **Weekly analytics** – Chart.js bar chart of coding hours (Mon–Sun). Today's bar updates live from the timer.
 3. **Coding streak** – consecutive days with coding time, shown in the navbar.
 4. **Task planner** – add, complete and delete daily tasks with a live progress bar.
-5. **Task completion chart** – doughnut chart of completed vs pending tasks.
+5. **Task completion dial** – 3D dial of completed vs pending tasks.
 6. **GitHub activity** – enter any GitHub username to see their 5 most recently updated repositories (GitHub REST API).
 7. **Skill progress tracker** – add skills, update levels (0–100%) and see your average level.
 8. **Smart insights & tips** – rule-based suggestions generated from your coding time, tasks and skills.
-9. **Dark / light mode** – theme choice saved in `localStorage`.
+9. **Glass + neumorphic theme** – dark and light mode, choice saved in `localStorage`.
 
 All data (timer, tasks, skills, theme) is stored in `localStorage`, so nothing is lost on refresh.
 
@@ -37,7 +37,8 @@ src/
     ├── CodingTimer.jsx         # Daily coding timer
     ├── WeeklyAnalytics.jsx     # Weekly hours bar chart
     ├── TaskPlanner.jsx         # Task list
-    ├── TaskDoughnutChart.jsx   # Task completion chart
+    ├── TaskDoughnutChart.jsx   # Task completion dial
+    ├── Dial.jsx                # 3D dial used by the timer and task completion
     ├── GithubIntegration.jsx   # GitHub repos by username
     ├── SkillTracker.jsx        # Skill levels
     └── SmartInsights.jsx       # Rule-based tips
